@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tulipanes para Sophia</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(180deg, #2a4175 0%, #0e1629 100%);
+      --petal-main: #8e24aa;
+      --petal-dark: #6a1b9a;
+      --petal-light: #ab47bc;
+      --stem: #00c853;
+      --pot-main: #e67e22;
+      --pot-dark: #d35400;
+      --dirt: #5d4037;
+    }
+
+    body {
+      height: 100vh;
+      margin: 0;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    /* Título y Subtítulo */
+    .header-group {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .valentines-title {
+      color: white;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin: 0;
+      text-shadow: 0 0 15px rgba(171, 71, 188, 0.8);
+      font-family: 'Georgia', serif;
+      font-style: italic;
+    }
+
+    .valentines-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      margin-top: 5px;
+      font-weight: 300;
+      font-family: 'Georgia', serif; /* Corregido */
+      font-style: italic;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .plant-group {
+      width: 100%;
+      transform-origin: center bottom;
+      animation: sway 5s ease-in-out infinite;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    svg {
+      width: 90%;
+      height: auto;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    .tag-box {
+      background: #fff9e6;
+      padding: 3px 8px;
+      border-radius: 2px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      position: absolute;
+      bottom: 12%; 
+      right: 32%;
+      transform: rotate(5deg);
+      font-size: 12px;
+      font-weight: bold;
+      color: #5d4037;
+      border-left: 3px solid #d32f2f;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 20;
+    }
+
+    /* Estilos de los Corazones */
+    .heart {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      animation: float-heart linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes float-heart {
+      0% { 
+        transform: translateY(0) scale(0) rotate(0deg); 
+        opacity: 0; 
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { 
+        transform: translateY(-100vh) scale(1.2) rotate(360deg); 
+        opacity: 0; 
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles-container"></div>
+
+  <div class="container">
+    <div class="header-group">
+      <h1 class="valentines-title">Feliz 14 de febrero</h1>
+      <div class="valentines-subtitle">desde Anaco hasta Houston</div>
+    </div>
+    
+    <div class="plant-group">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="470" rx="80" ry="15" fill="#000" opacity="0.3" />
+        
+        <g stroke="var(--stem)" stroke-width="6" fill="none" stroke-linecap="round">
+          <path d="M170 320 Q180 380 190 410" /> 
+          <path d="M200 260 V 410" /> 
+          <path d="M230 320 Q220 380 210 410" /> 
+        </g>
+
+        <g transform="translate(170, 320)">
+          <path d="M0 0 C-25 -10 -35 -60 0 -70 C35 -60 25 -10 0 0" fill="var(--petal-main)" />
+          <path d="M0 0 C-35 -20 -45 -75 -15 -85 C-5 -80 0 -60 0 0" fill="var(--petal-dark)" />
+          <path d="M0 0 C35 -20 45 -75 15 -85 C5 -80 0 -60 0 0" fill="var(--petal-light)" />
+        </g>
+        <g transform="translate(230, 320)">
+          <path d="M0 0 C-25 -10 -35 -60 0 -70 C35 -60 25 -10 0 0" fill="var(--petal-main)" />
+          <path d="M0 0 C-35 -20 -45 -75 -15 -85 C-5 -80 0 -60 0 0" fill="var(--petal-dark)" />
+          <path d="M0 0 C35 -20 45 -75 15 -85 C5 -80 0 -60 0 0" fill="var(--petal-light)" />
+        </g>
+        <g transform="translate(200, 260)">
+          <path d="M0 0 C-30 -10 -40 -70 0 -85 C40 -70 30 -10 0 0" fill="var(--petal-main)" />
+          <path d="M0 0 C-45 -25 -55 -95 -20 -105 C-5 -95 0 -70 0 0" fill="var(--petal-dark)" />
+          <path d="M0 0 C45 -25 55 -95 20 -105 C5 -95 0 -70 0 0" fill="var(--petal-light)" />
+        </g>
+
+        <ellipse cx="200" cy="410" rx="65" ry="15" fill="var(--dirt)" />
+        <path d="M140 410 L160 480 Q165 490 200 490 Q235 490 240 480 L260 410 Z" fill="var(--pot-main)" />
+        <path d="M135 400 H265 V420 H135 Z" fill="var(--pot-dark)" rx="5" />
+      </svg>
+      
+      <div class="tag-box">Para: Sophia</div>
+    </div>
+  </div>
+
+  <script>
+    function createHearts() {
+      const container = document.getElementById('particles-container');
+      const heartCount = 40; // Ajustado para que se vea limpio
+      const colors = ['#8e24aa', '#ab47bc', '#e1bee7', '#ce93d8'];
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        
+        // Propiedades aleatorias
+        const size = Math.random() * 15 + 10 + 'px';
+        heart.style.fontSize = size;
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = (Math.random() * 50 + 100) + 'vh'; // Empiezan desde abajo
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Animación aleatoria
+        heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        
+        container.appendChild(heart);
+      }
+    }
+    createHearts();
+  </script>
+</body>
+</html>
